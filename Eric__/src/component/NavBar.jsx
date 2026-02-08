@@ -39,25 +39,23 @@ function NavBar() {
                 <button onClick={() => setIsOpen(!isOpen)} className="hamburger" style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
                     {isOpen ? <X size={24} /> : <Menu size={24} />}
                 </button>
-                {isOpen && (
-                    <div className="nav-menu open" style={{ display: 'flex', flexDirection: 'column' }}>
-                        <Link to="/" onClick={() => setIsOpen(false)} style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                            <Home size={18} /> Home
-                        </Link>
-                        <Link to="/about" onClick={() => setIsOpen(false)} style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                            <Info size={18} /> About
-                        </Link>
-                        <Link to="/team" onClick={() => setIsOpen(false)} style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                            <Users size={18} /> Team
-                        </Link>
-                        <Link to="/contact" onClick={() => setIsOpen(false)} style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                            <Mail size={18} /> Contact
-                        </Link>
-                        <Link to="/logout" onClick={() => setIsOpen(false)} style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                            <LogOut size={18} /> Logout
-                        </Link>
-                    </div>
-                )}
+                <div className={`nav-menu ${isOpen ? 'open' : ''}`}>
+                    <Link to="/" onClick={() => setIsOpen(false)} style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+                        <Home size={18} /> Home
+                    </Link>
+                    <Link to="/about" onClick={() => setIsOpen(false)} style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+                        <Info size={18} /> About
+                    </Link>
+                    <Link to="/team" onClick={() => setIsOpen(false)} style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+                        <Users size={18} /> Team
+                    </Link>
+                    <Link to="/contact" onClick={() => setIsOpen(false)} style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+                        <Mail size={18} /> Contact
+                    </Link>
+                    <Link to="/logout" onClick={() => setIsOpen(false)} style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+                        <LogOut size={18} /> Logout
+                    </Link>
+                </div>
             </div>
         </div>
     )

@@ -42,7 +42,7 @@ function App() {
     };
 
     return (
-        <div className="app-container">
+        <div className={`app-container ${showHeaderAndNav ? 'with-header' : ''}`}>
             {showHeaderAndNav && <Header data={headerData} />}
             {showHeaderAndNav && (
                 <ErrorBoundary>
