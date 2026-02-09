@@ -28,7 +28,7 @@ function Register() {
         }
 
         // Add registration logic here (e.g., API call)
-        // For now, just auto-login after registration
+        // For now, just redirect to login after registration
         try {
             // In a real app, you would send this to your backend
             // const response = await fetch('/api/register', { ... });
@@ -37,9 +37,8 @@ function Register() {
             const userData = { username, email };
             localStorage.setItem('userData', JSON.stringify(userData));
             
-            // Auto-login after successful registration
-            login();
-            navigate('/');
+            // Redirect to login page after successful registration
+            navigate('/login');
         } catch (e) {
             setError('Registration failed. Please try again.');
             console.error('Registration error:', e);
