@@ -1,7 +1,31 @@
 /* Attractive Home styles: glassmorphism, gradients, responsive cards */
 .home {
+  position: relative;
   padding: 3rem 1.25rem;
   color: #0b1b2b;
+  overflow: hidden;
+  min-height: 420px;
+}
+
+/* Background video fills the home area */
+.home-bg-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* soft dark overlay to keep text readable */
+.home::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(rgba(2,6,23,0.2), rgba(2,6,23,0.2));
+  z-index: 0;
+  pointer-events: none;
 }
 
 .home-inner {
@@ -11,6 +35,8 @@
   flex-direction: column;
   gap: 2rem;
   align-items: stretch;
+  position: relative;
+  z-index: 1;
 }
 
 .home-title {
@@ -22,7 +48,7 @@
   line-height: 1.05;
   color: white;
   text-shadow: 0 4px 15px rgba(0,0,0,0.3), 0 0 20px rgba(255,255,255,0.2);
-  animation: slideInDown 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+  animation: slideInDown 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) forwards, glow 2s ease-in-out infinite alternate;
   opacity: 0;
 }
 
@@ -130,8 +156,23 @@
   }
 }
 
+@keyframes glow {
+  0%, 100% {
+    text-shadow: 0 4px 15px rgba(0,0,0,0.3), 0 0 20px rgba(255,255,255,0.2);
+  }
+  50% {
+    text-shadow: 0 4px 15px rgba(0,0,0,0.3), 0 0 30px rgba(255,255,255,0.5), 0 0 40px rgba(255,255,255,0.3);
+  }
+}
+
 @media (max-width: 900px) {
   .cards-container { flex-direction: column; }
   .card { width: 100%; }
   .home-title { font-size: 1.6rem; }
+}
+
+@media (max-width: 600px) {
+  .home-bg-video { display: none; }
+  .home { min-height: auto; padding-top: 2rem; padding-bottom: 2rem; }
+  .home::before { background: linear-gradient(rgba(2,6,23,0.6), rgba(2,6,23,0.6)); }
 }

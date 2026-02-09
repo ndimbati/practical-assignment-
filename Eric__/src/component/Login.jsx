@@ -11,6 +11,12 @@ function Login() {
         e.preventDefault();
         // Add login logic here (e.g., API call, validation)
         // For now, just navigate to home on successful login
+        // mark as authenticated and go to home
+        try {
+            localStorage.setItem('isAuthenticated', 'true');
+        } catch (e) {
+            console.warn('Unable to access localStorage for auth flag', e);
+        }
         navigate('/');
     };
 

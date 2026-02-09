@@ -1,4 +1,4 @@
-import { Routes, Route, useLocation } from 'react-router-dom';
+import { Routes, Route, useLocation, Navigate } from 'react-router-dom';
 import Header from "./component/Header";
 import Home from "./component/Home";
 import About from "./component/About";
@@ -14,6 +14,13 @@ import './App.css'
 
 function App() {
     const location = useLocation();
+    const isAuthenticated = (() => {
+        try {
+            return localStorage.getItem('isAuthenticated') === 'true';
+        } catch (e) {
+            return false;
+        }
+    })();
     const showHeaderAndNav = location.pathname === '/' || location.pathname === '/about' || location.pathname === '/team' || location.pathname === '/contact' || location.pathname === '/logout';
 
     const headerData = {
@@ -51,12 +58,12 @@ function App() {
             )}
             <div className="main-content">
                 <Routes>
-                    <Route path="/" element={<Home data={homeData} />} />
+                    <Route path="/" element={isAuthenticated ? <Home data={homeData} /> : <Navigate to="/login" replace />} />
                     <Route path="/about" element={<About data={aboutData} />} />
                     <Route path="/team" element={<Team data={teamData} />} />
                     <Route path="/contact" element={<Contact data={contactData} />} />
                     <Route path="/logout" element={<Logout />} />
-                    <Route path="/login" element={<Login />} />
+                    <Route path="/login" element={isAuthenticated ? <Navigate to="/" replace /> : <Login />} />
                     <Route path="*" element={<NotFound />} />
                 </Routes>
             </div>

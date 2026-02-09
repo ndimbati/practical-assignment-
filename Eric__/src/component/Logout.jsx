@@ -6,6 +6,11 @@ function Logout() {
 
     const handleLogout = () => {
         // Add logout logic here if needed (e.g., clear session, tokens)
+        try {
+            localStorage.removeItem('isAuthenticated');
+        } catch (e) {
+            console.warn('Unable to access localStorage to clear auth flag', e);
+        }
         navigate('/login');
     };
 

@@ -1,5 +1,8 @@
-# TODO: Make Header Fixed on Scroll
+# TODO: Implement Typewriter Animation for Home Title
 
-- [x] Modify App.jsx to add conditional class 'with-header' to app-container when header is shown
-- [x] Update App.css to make .header position: fixed with top, left, width, z-index
-- [x] Update App.css to add padding-top to .main-content when .with-header is present
+- [ ] Modify src/component/Home.jsx to add typewriter effect for "GARDEN TSS" text
+  - Import useState and useEffect
+  - Add state variables for full text, current index, and displayed text
+  - Use useEffect to animate text character by character
+  - Update the title to display the animated text
+- [ ] Test the animation in the browser

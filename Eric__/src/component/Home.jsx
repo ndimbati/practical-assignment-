@@ -1,13 +1,30 @@
 import './Home.css';
 import { GraduationCap, Users, User, Image as ImageIcon } from 'lucide-react';
+import { useState, useEffect } from 'react';
 
 function Home({ data }) {
+    const [displayedText, setDisplayedText] = useState('');
+    const fullText = 'WELCOME TO THE GARDEN TSS TO GET THE BEST TECHNICAL EDUCATIONAL EXPERIENCE AND ACADEMIC INNOVATION BECAUSE WE ARE THE BEST FOR CAREER DEVELOPMENT AND FUTURE SUCCESS';
+    const [currentIndex, setCurrentIndex] = useState(0);
+
+    useEffect(() => {
+        if (currentIndex < fullText.length) {
+            const timeout = setTimeout(() => {
+                setDisplayedText(prev => prev + fullText[currentIndex]);
+                setCurrentIndex(prev => prev + 1);
+            }, 150); // Adjust speed as needed
+            return () => clearTimeout(timeout);
+        }
+    }, [currentIndex, fullText]);
     return (
         <div className="home">
+            <video className="home-bg-video" autoPlay loop muted playsInline poster="/images/video-poster.jpg">
+                <source src="/background.mp4" type="video/mp4" />
+            </video>
             <div className="home-inner">
                 <h3 className="home-title">
                     <GraduationCap size={28} />
-                    {data?.welcome || "Welcome"}
+                    {displayedText}
                 </h3>
 
                 <div className="cards-container">
@@ -21,6 +38,9 @@ function Home({ data }) {
                             </li>
                             <li className="user-item">
                                 <User size={16} /> HAKIZIMANA Aimable
+                            </li>
+                             <li className="user-item">
+                                <User size={16} /> CYUZUZO J.Bosco
                             </li>
                         </ul>
                     </div>
