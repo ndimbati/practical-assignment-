@@ -6,21 +6,18 @@ import Team from "./component/Team";
 import Contact from "./component/Contact";
 import Logout from "./component/Logout";
 import Login from "./component/Login";
+import Register from "./component/Register";
 import NavBar from "./component/NavBar";
 import NotFound from "./component/NotFound";
 import Footer from "./component/Footer";
 import ErrorBoundary from "./component/ErrorBoundary";
+import ProtectedRoute from "./component/ProtectedRoute";
+import { useAuth } from './context/AuthContext';
 import './App.css'
 
 function App() {
     const location = useLocation();
-    const isAuthenticated = (() => {
-        try {
-            return localStorage.getItem('isAuthenticated') === 'true';
-        } catch (e) {
-            return false;
-        }
-    })();
+    const { isAuthenticated } = useAuth();
     const showHeaderAndNav = location.pathname === '/' || location.pathname === '/about' || location.pathname === '/team' || location.pathname === '/contact' || location.pathname === '/logout';
 
     const headerData = {
@@ -58,13 +55,14 @@ function App() {
             )}
             <div className="main-content">
                 <Routes>
-                    <Route path="/" element={isAuthenticated ? <Home data={homeData} /> : <Navigate to="/login" replace />} />
-                    <Route path="/about" element={<About data={aboutData} />} />
-                    <Route path="/team" element={<Team data={teamData} />} />
-                    <Route path="/contact" element={<Contact data={contactData} />} />
-                    <Route path="/logout" element={<Logout />} />
+                    <Route path="/" element={<ProtectedRoute><Home data={homeData} /></ProtectedRoute>} />
+                    <Route path="/about" element={<ProtectedRoute><About data={aboutData} /></ProtectedRoute>} />
+                    <Route path="/team" element={<ProtectedRoute><Team data={teamData} /></ProtectedRoute>} />
+                    <Route path="/contact" element={<ProtectedRoute><Contact data={contactData} /></ProtectedRoute>} />
+                    <Route path="/logout" element={<ProtectedRoute><Logout /></ProtectedRoute>} />
                     <Route path="/login" element={isAuthenticated ? <Navigate to="/" replace /> : <Login />} />
-                    <Route path="*" element={<NotFound />} />
+                    <Route path="/register" element={isAuthenticated ? <Navigate to="/" replace /> : <Register />} />
+                    <Route path="*" element={<ProtectedRoute><NotFound /></ProtectedRoute>} />
                 </Routes>
             </div>
             <Footer />

@@ -1,27 +1,37 @@
 import { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
-import { LogIn, User, Lock, Key } from 'lucide-react';
+import { useNavigate, Link } from 'react-router-dom';
+import { LogIn, User, Lock, Key, Loader2, UserPlus } from 'lucide-react';
+import { useAuth } from '../context/AuthContext';
 
 function Login() {
     const [username, setUsername] = useState('');
     const [password, setPassword] = useState('');
+    const [isLoading, setIsLoading] = useState(false);
     const navigate = useNavigate();
+    const { login } = useAuth();
 
-    const handleSubmit = (e) => {
+    const handleSubmit = async (e) => {
         e.preventDefault();
-        // Add login logic here (e.g., API call, validation)
-        // For now, just navigate to home on successful login
-        // mark as authenticated and go to home
-        try {
-            localStorage.setItem('isAuthenticated', 'true');
-        } catch (e) {
-            console.warn('Unable to access localStorage for auth flag', e);
-        }
+        setIsLoading(true);
+        
+        // Simulate a small delay for the loading state
+        await new Promise(resolve => setTimeout(resolve, 1000));
+        
+        login();
+        setIsLoading(false);
         navigate('/');
     };
 
     return (
         <div className="login">
+            {isLoading && (
+                <div className="loading-overlay">
+                    <div className="loading-box">
+                        <Loader2 size={48} className="animate-spin" />
+                        <span className="loading-text">Authenticating...</span>
+                    </div>
+                </div>
+            )}
             <div className="centered-content">
                 <h3 style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '10px' }}>
                     <LogIn size={28} />
@@ -39,6 +49,7 @@ function Login() {
                             onChange={(e) => setUsername(e.target.value)}
                             required
                             style={{ width: '100%', padding: '8px' }}
+                            disabled={isLoading}
                         />
                     </div>
                     <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-start', width: '100%', maxWidth: '300px' }}>
@@ -52,11 +63,46 @@ function Login() {
                             onChange={(e) => setPassword(e.target.value)}
                             required
                             style={{ width: '100%', padding: '8px' }}
+                            disabled={isLoading}
                         />
                     </div>
-                    <button type="submit" style={{ padding: '10px 20px', fontSize: '16px', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '8px' }}>
-                        <Key size={18} /> Login
+                    <button 
+                        type="submit" 
+                        style={{ padding: '10px 20px', fontSize: '16px', cursor: isLoading ? 'not-allowed' : 'pointer', display: 'flex', alignItems: 'center', gap: '8px' }}
+                        disabled={isLoading}
+                    >
+                        {isLoading ? (
+                            <>
+                                <Loader2 size={18} className="animate-spin" />
+                                Logging in...
+                            </>
+                        ) : (
+                            <>
+                                <Key size={18} /> Login
+                            </>
+                        )}
                     </button>
+                    <div style={{ marginTop: '10px', textAlign: 'center' }}>
+                        <p>Don't have an account?</p>
+                        <Link 
+                            to="/register" 
+                            style={{ 
+                                display: 'inline-flex', 
+                                alignItems: 'center', 
+                                gap: '8px', 
+                                padding: '10px 20px', 
+                                fontSize: '16px', 
+                                cursor: 'pointer',
+                                backgroundColor: '#28a745',
+                                color: 'white',
+                                textDecoration: 'none',
+                                borderRadius: '4px',
+                                marginTop: '10px'
+                            }}
+                        >
+                            <UserPlus size={18} /> Register
+                        </Link>
+                    </div>
                 </form>
             </div>
         </div>

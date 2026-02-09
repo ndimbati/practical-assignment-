@@ -1,3 +1,9 @@
+# Authentication Required
+
+**IMPORTANT**: This project requires authentication for all access. Anyone who wants to work on or access this project must log in first.
+
+Please refer to [AUTHENTICATION.md](./AUTHENTICATION.md) for more details.
+
 # React + Vite
 
 This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
